@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="stylesheet/css/the first.css">
+</head>
+
+<body>
+    <ul class="acc">
+        <li>
+            <h2>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi, cupiditate.<i
+                    class="fa-solid fa-chevron-down"></i></h2>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Pariatur culpa explicabo quaerat saepe neque
+                animi nesciunt provident distinctio numquam tempora! Asperiores aspernatur voluptatem dicta? Fuga!</p>
+        </li>
+        <li>
+            <h2>
+                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quam,<i class="fa-solid fa-chevron-down"></i>
+            </h2>
+            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Odio, sed perspiciatis. Incidunt unde,
+                asperiores quos quis in consequuntur provident. Sequi, ducimus. Quia ab quisquam voluptates, est
+                sapiente accusamus omnis totam!</p>
+        </li>
+        <li>
+            <h2>
+                Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet.<i class="fa-solid fa-chevron-down"></i></h2>
+            <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Consequuntur quia aperiam reprehenderit beatae
+                corrupti ipsam.</p>
+        </li>
+        <li>
+            <h2>
+                Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet.<i class="fa-solid fa-chevron-down"></i></h2>
+            <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Consequuntur quia aperiam reprehenderit beatae
+                corrupti ipsam.</p>
+        </li>
+    </ul>
+</body>
+<script>
+    const _p = document.querySelectorAll('.acc>li>p')
+    const _h = document.querySelectorAll('.acc>li>h2')
+    const _i = document.querySelectorAll('h2 i')
+    _p.forEach((val) => {
+        let temp = val.clientHeight
+        console.log(temp);
+        // val.setAttribute('data-h', temp)
+        val.dataset.h = temp
+        val.style.height = '0'
+        val.dataset.status = 'close'
+
+    })
+    _h.forEach((val) => {
+        val.addEventListener('click', () => {
+            if (val.nextElementSibling.getAttribute('data-status') == 'close') {
+                val.nextElementSibling.style.height = val.nextElementSibling.getAttribute('data-h') + 'px'
+                // reset data-status//
+                val.children[0].style.transform = 'rotate(180deg)'
+                val.nextElementSibling.setAttribute('data-status', 'open')
+            } else {
+                val.nextElementSibling.style.height = '0px'
+                val.nextElementSibling.setAttribute('data-status', 'close')
+                val.children[0].style.transform = 'rotate(0deg)'
+
+            }
+            const r = Math.floor(Math.random() * 256)
+            const g = Math.floor(Math.random() * 256)
+            const b = Math.floor(Math.random() * 256)
+
+            val.style.backgroundColor = `rgb(${r},${g},${b})`
+        })
+
+    })
+    _h.forEach((val,i)=>{
+        val.addEventListener('click',()=>{
+            _p.forEach((item,index)=>{
+                if(i!=index){
+                    item.style.height='0'
+                    item.setAttribute('data-status','close')
+                    item.previousElementSibling.children[0].style.transform='rotate(0deg)'
+                }
+            })
+        })
+    })
+
+
+
+
+
+
+
+
+
+
+   
+
+
+
+
+
+
+
+
+
+</script>
+
+</html>
